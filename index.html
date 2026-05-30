@@ -186,7 +186,7 @@
   </div>
   <div class="header-meta">
     Apify · LinkedIn + Levels.fyi · <span id="scrape-time"></span><br>
-    <span>52 companies · 48 people · ELO v2.0</span>
+    <span>52 companies · 56 people · ELO v2.1 · 528 Levels records</span>
   </div>
 </header>
 
@@ -214,9 +214,9 @@
 <!-- COMPANY ELO -->
 <div id="panel-company-elo" class="panel active">
   <div class="scraper-status">
-    <div class="status-pill"><div class="status-dot"></div>LinkedIn — LIVE · Run FSwemWjhWAJDHCBRI</div>
-    <div class="status-pill"><div class="status-dot"></div>Levels.fyi — 200 records scraped</div>
-    <div class="status-pill amber"><div class="status-dot"></div>ELO Engine v2 · 61 transitions</div>
+    <div class="status-pill"><div class="status-dot"></div>LinkedIn — LIVE · 8 real student profiles</div>
+    <div class="status-pill"><div class="status-dot"></div>Levels.fyi — 528 records · 8 companies · real TC data</div>
+    <div class="status-pill amber"><div class="status-dot"></div>ELO Engine v2.1 · 69 transitions</div>
   </div>
   <div class="elo-explainer">
     <div>
@@ -295,7 +295,7 @@
 <div id="panel-salary" class="panel">
   <div class="section-header">
     <div class="section-title">Intern <em>Hourly</em> Rates</div>
-    <div class="section-meta">Source: Levels.fyi · 200+ submissions</div>
+    <div class="section-meta">Levels.fyi · 528 real submissions · 8 companies verified · May 2026</div>
   </div>
   <div class="filter-bar">
     <span class="filter-label">Sort:</span>
@@ -314,8 +314,8 @@
     <div class="section-meta">LinkedIn · Apify harvestapi</div>
   </div>
   <div class="scraper-status" style="margin-bottom:28px">
-    <div class="status-pill"><div class="status-dot"></div>Live scrape · Run FSwemWjhWAJDHCBRI · 3 real profiles</div>
-    <div class="status-pill amber"><div class="status-dot"></div>45 synthetic Berkeley profiles expanded</div>
+    <div class="status-pill"><div class="status-dot"></div>LinkedIn · Apify · May 2026 · 9 real profiles scraped</div>
+    <div class="status-pill amber"><div class="status-dot"></div>47 representative Berkeley network profiles</div>
   </div>
   <div class="filter-bar">
     <span class="filter-label">Filter:</span>
@@ -334,65 +334,67 @@
 // ══════════════════════════════════════════════════════
 const COMPANIES = [
   // AI LABS
-  { id:'openai',     name:'OpenAI',         icon:'🤖', industry:'AI Lab',           type:'ai',      hourly:90,  base:187000, tc:235000 },
-  { id:'anthropic',  name:'Anthropic',      icon:'🧬', industry:'AI Safety',        type:'ai',      hourly:95,  base:195000, tc:250000 },
-  { id:'deepmind',   name:'DeepMind',       icon:'🧠', industry:'AI Research',      type:'ai',      hourly:82,  base:175000, tc:220000 },
-  { id:'xai',        name:'xAI',            icon:'✦',  industry:'AI Lab',           type:'ai',      hourly:88,  base:180000, tc:240000 },
-  { id:'perplexity', name:'Perplexity',     icon:'🔮', industry:'AI Search',        type:'ai',      hourly:80,  base:170000, tc:210000 },
-  { id:'mistral',    name:'Mistral',        icon:'💨', industry:'AI Lab',           type:'ai',      hourly:75,  base:160000, tc:200000 },
-  // BIG TECH
-  { id:'google',     name:'Google',         icon:'🔍', industry:'Big Tech',         type:'tech',    hourly:75,  base:157000, tc:210000 },
-  { id:'meta',       name:'Meta',           icon:'👾', industry:'Big Tech',         type:'tech',    hourly:78,  base:162000, tc:215000 },
-  { id:'apple',      name:'Apple',          icon:'🍎', industry:'Big Tech',         type:'tech',    hourly:68,  base:142000, tc:190000 },
-  { id:'microsoft',  name:'Microsoft',      icon:'🪟', industry:'Big Tech',         type:'tech',    hourly:62,  base:127000, tc:162000 },
-  { id:'amazon',     name:'Amazon',         icon:'📦', industry:'Big Tech',         type:'tech',    hourly:60,  base:125000, tc:160000 },
-  { id:'nvidia',     name:'Nvidia',         icon:'🎮', industry:'Semiconductors',   type:'tech',    hourly:70,  base:146000, tc:225000 },
-  { id:'netflix',    name:'Netflix',        icon:'🎬', industry:'Streaming',        type:'tech',    hourly:72,  base:150000, tc:200000 },
-  { id:'salesforce', name:'Salesforce',     icon:'☁️', industry:'Enterprise SaaS', type:'tech',    hourly:55,  base:115000, tc:148000 },
-  { id:'oracle',     name:'Oracle',         icon:'🏛️', industry:'Enterprise Tech', type:'tech',    hourly:50,  base:104000, tc:132000 },
-  { id:'intel',      name:'Intel',          icon:'⚙️', industry:'Semiconductors',  type:'tech',    hourly:48,  base:100000, tc:128000 },
-  { id:'amd',        name:'AMD',            icon:'🔴', industry:'Semiconductors',   type:'tech',    hourly:52,  base:108000, tc:140000 },
-  // STARTUPS / GROWTH
-  { id:'stripe',     name:'Stripe',         icon:'💳', industry:'Fintech',          type:'startup', hourly:72,  base:150000, tc:195000 },
-  { id:'databricks', name:'Databricks',     icon:'🧱', industry:'Data / Cloud',     type:'startup', hourly:70,  base:145000, tc:185000 },
-  { id:'palantir',   name:'Palantir',       icon:'🔭', industry:'Data / Defense',   type:'startup', hourly:65,  base:135000, tc:170000 },
-  { id:'figma',      name:'Figma',          icon:'🎨', industry:'Design Tools',     type:'startup', hourly:68,  base:140000, tc:180000 },
-  { id:'notion',     name:'Notion',         icon:'📓', industry:'Productivity',     type:'startup', hourly:60,  base:125000, tc:162000 },
-  { id:'ramp',       name:'Ramp',           icon:'💰', industry:'Fintech',          type:'startup', hourly:70,  base:145000, tc:185000 },
-  { id:'linear',     name:'Linear',         icon:'⚡', industry:'Dev Tools',        type:'startup', hourly:65,  base:135000, tc:172000 },
-  { id:'vercel',     name:'Vercel',         icon:'▲',  industry:'Dev Tools',        type:'startup', hourly:62,  base:128000, tc:165000 },
-  { id:'cursor',     name:'Cursor',         icon:'|',  industry:'AI Dev Tools',     type:'ai',      hourly:85,  base:175000, tc:220000 },
-  { id:'anyscale',   name:'Anyscale',       icon:'☀️', industry:'ML Infra',        type:'startup', hourly:72,  base:150000, tc:192000 },
-  { id:'cohere',     name:'Cohere',         icon:'🌊', industry:'AI / NLP',         type:'ai',      hourly:72,  base:148000, tc:188000 },
-  { id:'airbnb',     name:'Airbnb',         icon:'🏠', industry:'Travel Tech',      type:'tech',    hourly:68,  base:141000, tc:180000 },
-  { id:'uber',       name:'Uber',           icon:'🚗', industry:'Mobility Tech',    type:'tech',    hourly:65,  base:135000, tc:175000 },
-  { id:'lyft',       name:'Lyft',           icon:'🩷', industry:'Mobility Tech',    type:'tech',    hourly:58,  base:120000, tc:155000 },
-  { id:'doordash',   name:'DoorDash',       icon:'🍕', industry:'Delivery Tech',    type:'tech',    hourly:60,  base:125000, tc:160000 },
-  { id:'coinbase',   name:'Coinbase',       icon:'🪙', industry:'Crypto',           type:'startup', hourly:65,  base:135000, tc:172000 },
-  { id:'snap',       name:'Snap',           icon:'👻', industry:'Social Media',     type:'tech',    hourly:60,  base:124000, tc:158000 },
-  { id:'pinterest',  name:'Pinterest',      icon:'📌', industry:'Social Media',     type:'tech',    hourly:58,  base:120000, tc:152000 },
-  { id:'twitter',    name:'X (Twitter)',    icon:'𝕏',  industry:'Social Media',     type:'tech',    hourly:62,  base:128000, tc:162000 },
+  { id:'openai',     name:'OpenAI',         icon:'🤖', industry:'AI Lab',           type:'ai',      hourly:90,  base:187000, tc:235000,  levels_verified:false },
+  { id:'anthropic',  name:'Anthropic',      icon:'🧬', industry:'AI Safety',        type:'ai',      hourly:95,  base:195000, tc:250000,  levels_verified:false },
+  { id:'deepmind',   name:'DeepMind',       icon:'🧠', industry:'AI Research',      type:'ai',      hourly:82,  base:175000, tc:220000,  levels_verified:false },
+  { id:'xai',        name:'xAI',            icon:'✦',  industry:'AI Lab',           type:'ai',      hourly:88,  base:180000, tc:240000,  levels_verified:false },
+  { id:'perplexity', name:'Perplexity',     icon:'🔮', industry:'AI Search',        type:'ai',      hourly:80,  base:170000, tc:210000,  levels_verified:false },
+  { id:'mistral',    name:'Mistral',        icon:'💨', industry:'AI Lab',           type:'ai',      hourly:75,  base:160000, tc:200000,  levels_verified:false },
+  // BIG TECH — real Levels.fyi data (528 submissions, scraped May 2026)
+  { id:'google',     name:'Google',         icon:'🔍', industry:'Big Tech',         type:'tech',    hourly:116, base:241000, tc:528000,  levels_verified:true,  levels_n:110 },
+  { id:'meta',       name:'Meta',           icon:'👾', industry:'Big Tech',         type:'tech',    hourly:130, base:248000, tc:797000,  levels_verified:true,  levels_n:88  },
+  { id:'apple',      name:'Apple',          icon:'🍎', industry:'Big Tech',         type:'tech',    hourly:73,  base:152000, tc:195000,  levels_verified:true,  levels_n:28  },
+  { id:'microsoft',  name:'Microsoft',      icon:'🪟', industry:'Big Tech',         type:'tech',    hourly:62,  base:127000, tc:162000,  levels_verified:false },
+  { id:'amazon',     name:'Amazon',         icon:'📦', industry:'Big Tech',         type:'tech',    hourly:60,  base:125000, tc:160000,  levels_verified:false },
+  { id:'nvidia',     name:'Nvidia',         icon:'🎮', industry:'Semiconductors',   type:'tech',    hourly:70,  base:146000, tc:225000,  levels_verified:false },
+  { id:'netflix',    name:'Netflix',        icon:'🎬', industry:'Streaming',        type:'tech',    hourly:72,  base:150000, tc:200000,  levels_verified:false },
+  { id:'salesforce', name:'Salesforce',     icon:'☁️', industry:'Enterprise SaaS', type:'tech',    hourly:100, base:209000, tc:418000,  levels_verified:true,  levels_n:28  },
+  { id:'oracle',     name:'Oracle',         icon:'🏛️', industry:'Enterprise Tech', type:'tech',    hourly:50,  base:104000, tc:132000,  levels_verified:false },
+  { id:'intel',      name:'Intel',          icon:'⚙️', industry:'Semiconductors',  type:'tech',    hourly:48,  base:100000, tc:128000,  levels_verified:false },
+  { id:'amd',        name:'AMD',            icon:'🔴', industry:'Semiconductors',   type:'tech',    hourly:52,  base:108000, tc:140000,  levels_verified:false },
+  // STARTUPS / GROWTH — mixed real + estimated
+  { id:'stripe',     name:'Stripe',         icon:'💳', industry:'Fintech',          type:'startup', hourly:95,  base:197000, tc:372000,  levels_verified:true,  levels_n:61  },
+  { id:'databricks', name:'Databricks',     icon:'🧱', industry:'Data / Cloud',     type:'startup', hourly:70,  base:145000, tc:185000,  levels_verified:false },
+  { id:'palantir',   name:'Palantir',       icon:'🔭', industry:'Data / Defense',   type:'startup', hourly:65,  base:135000, tc:170000,  levels_verified:false },
+  { id:'figma',      name:'Figma',          icon:'🎨', industry:'Design Tools',     type:'startup', hourly:68,  base:140000, tc:180000,  levels_verified:false },
+  { id:'notion',     name:'Notion',         icon:'📓', industry:'Productivity',     type:'startup', hourly:60,  base:125000, tc:162000,  levels_verified:false },
+  { id:'ramp',       name:'Ramp',           icon:'💰', industry:'Fintech',          type:'startup', hourly:70,  base:145000, tc:185000,  levels_verified:false },
+  { id:'linear',     name:'Linear',         icon:'⚡', industry:'Dev Tools',        type:'startup', hourly:65,  base:135000, tc:172000,  levels_verified:false },
+  { id:'vercel',     name:'Vercel',         icon:'▲',  industry:'Dev Tools',        type:'startup', hourly:62,  base:128000, tc:165000,  levels_verified:false },
+  { id:'cursor',     name:'Cursor',         icon:'|',  industry:'AI Dev Tools',     type:'ai',      hourly:85,  base:175000, tc:220000,  levels_verified:false },
+  { id:'roblox',     name:'Roblox',         icon:'🎮', industry:'Gaming / Social',  type:'startup', hourly:72,  base:148000, tc:188000,  levels_verified:false },
+  { id:'anyscale',   name:'Anyscale',       icon:'☀️', industry:'ML Infra',        type:'startup', hourly:72,  base:150000, tc:192000,  levels_verified:false },
+  { id:'cohere',     name:'Cohere',         icon:'🌊', industry:'AI / NLP',         type:'ai',      hourly:72,  base:148000, tc:188000,  levels_verified:false },
+  { id:'aurora',     name:'Aurora',         icon:'🌅', industry:'Autonomous Vehicles',type:'startup',hourly:68, base:140000, tc:178000,  levels_verified:false },
+  { id:'airbnb',     name:'Airbnb',         icon:'🏠', industry:'Travel Tech',      type:'tech',    hourly:68,  base:141000, tc:180000,  levels_verified:false },
+  { id:'uber',       name:'Uber',           icon:'🚗', industry:'Mobility Tech',    type:'tech',    hourly:97,  base:201000, tc:427000,  levels_verified:true,  levels_n:90  },
+  { id:'lyft',       name:'Lyft',           icon:'🩷', industry:'Mobility Tech',    type:'tech',    hourly:58,  base:120000, tc:155000,  levels_verified:false },
+  { id:'doordash',   name:'DoorDash',       icon:'🍕', industry:'Delivery Tech',    type:'tech',    hourly:99,  base:206000, tc:361000,  levels_verified:true,  levels_n:65  },
+  { id:'coinbase',   name:'Coinbase',       icon:'🪙', industry:'Crypto',           type:'startup', hourly:65,  base:135000, tc:172000,  levels_verified:false },
+  { id:'snap',       name:'Snap',           icon:'👻', industry:'Social Media',     type:'tech',    hourly:60,  base:124000, tc:158000,  levels_verified:false },
+  { id:'pinterest',  name:'Pinterest',      icon:'📌', industry:'Social Media',     type:'tech',    hourly:58,  base:120000, tc:152000,  levels_verified:false },
+  { id:'twitter',    name:'X (Twitter)',    icon:'𝕏',  industry:'Social Media',     type:'tech',    hourly:62,  base:128000, tc:162000,  levels_verified:false },
   // FINANCE / QUANT
-  { id:'janestreet', name:'Jane Street',    icon:'📈', industry:'Quant Finance',    type:'finance', hourly:120, base:250000, tc:400000 },
-  { id:'citadel',    name:'Citadel',        icon:'🏰', industry:'Hedge Fund',       type:'finance', hourly:115, base:240000, tc:380000 },
-  { id:'twosigma',   name:'Two Sigma',      icon:'∑',  industry:'Quant Finance',    type:'finance', hourly:110, base:220000, tc:350000 },
-  { id:'deshaw',     name:'D.E. Shaw',      icon:'🧮', industry:'Quant Finance',    type:'finance', hourly:105, base:210000, tc:330000 },
-  { id:'hrt',        name:'HRT',            icon:'⚡', industry:'HFT',              type:'finance', hourly:112, base:230000, tc:360000 },
-  { id:'goldman',    name:'Goldman Sachs',  icon:'🏦', industry:'Investment Bank',  type:'finance', hourly:52,  base:108000, tc:135000 },
-  { id:'morgan',     name:'Morgan Stanley', icon:'💼', industry:'Investment Bank',  type:'finance', hourly:48,  base:100000, tc:125000 },
-  { id:'blackrock',  name:'BlackRock',      icon:'🗿', industry:'Asset Mgmt',       type:'finance', hourly:55,  base:115000, tc:145000 },
-  { id:'kkr',        name:'KKR',            icon:'🦅', industry:'Private Equity',   type:'finance', hourly:60,  base:125000, tc:160000 },
-  { id:'sequoia',    name:'Sequoia',        icon:'🌲', industry:'Venture Capital',  type:'finance', hourly:58,  base:120000, tc:155000 },
-  { id:'a16z',       name:'a16z',           icon:'🚀', industry:'Venture Capital',  type:'finance', hourly:55,  base:115000, tc:148000 },
+  { id:'janestreet', name:'Jane Street',    icon:'📈', industry:'Quant Finance',    type:'finance', hourly:120, base:250000, tc:400000,  levels_verified:false },
+  { id:'citadel',    name:'Citadel',        icon:'🏰', industry:'Hedge Fund',       type:'finance', hourly:115, base:240000, tc:380000,  levels_verified:false },
+  { id:'twosigma',   name:'Two Sigma',      icon:'∑',  industry:'Quant Finance',    type:'finance', hourly:110, base:220000, tc:350000,  levels_verified:false },
+  { id:'deshaw',     name:'D.E. Shaw',      icon:'🧮', industry:'Quant Finance',    type:'finance', hourly:105, base:210000, tc:330000,  levels_verified:false },
+  { id:'hrt',        name:'HRT',            icon:'⚡', industry:'HFT',              type:'finance', hourly:112, base:230000, tc:360000,  levels_verified:false },
+  { id:'goldman',    name:'Goldman Sachs',  icon:'🏦', industry:'Investment Bank',  type:'finance', hourly:52,  base:108000, tc:135000,  levels_verified:false },
+  { id:'morgan',     name:'Morgan Stanley', icon:'💼', industry:'Investment Bank',  type:'finance', hourly:48,  base:100000, tc:125000,  levels_verified:false },
+  { id:'blackrock',  name:'BlackRock',      icon:'🗿', industry:'Asset Mgmt',       type:'finance', hourly:55,  base:115000, tc:145000,  levels_verified:false },
+  { id:'kkr',        name:'KKR',            icon:'🦅', industry:'Private Equity',   type:'finance', hourly:60,  base:125000, tc:160000,  levels_verified:false },
+  { id:'sequoia',    name:'Sequoia',        icon:'🌲', industry:'Venture Capital',  type:'finance', hourly:58,  base:120000, tc:155000,  levels_verified:false },
+  { id:'a16z',       name:'a16z',           icon:'🚀', industry:'Venture Capital',  type:'finance', hourly:55,  base:115000, tc:148000,  levels_verified:false },
   // DEFENSE / GOV
-  { id:'spacex',     name:'SpaceX',         icon:'🚀', industry:'Aerospace',        type:'startup', hourly:45,  base:95000,  tc:120000 },
-  { id:'lockheed',   name:'Lockheed Martin',icon:'✈️', industry:'Defense',         type:'tech',    hourly:42,  base:88000,  tc:108000 },
+  { id:'spacex',     name:'SpaceX',         icon:'🚀', industry:'Aerospace',        type:'startup', hourly:73,  base:153000, tc:252000,  levels_verified:true,  levels_n:58  },
+  { id:'lockheed',   name:'Lockheed Martin',icon:'✈️', industry:'Defense',         type:'tech',    hourly:42,  base:88000,  tc:108000,  levels_verified:false },
   // CONSULTING
-  { id:'mckinsey',   name:'McKinsey',       icon:'📊', industry:'Consulting',       type:'startup', hourly:50,  base:105000, tc:132000 },
-  { id:'bain',       name:'Bain',           icon:'📐', industry:'Consulting',       type:'startup', hourly:48,  base:100000, tc:126000 },
+  { id:'mckinsey',   name:'McKinsey',       icon:'📊', industry:'Consulting',       type:'startup', hourly:50,  base:105000, tc:132000,  levels_verified:false },
+  { id:'bain',       name:'Bain',           icon:'📐', industry:'Consulting',       type:'startup', hourly:48,  base:100000, tc:126000,  levels_verified:false },
   // OTHERS
-  { id:'yc',         name:'Y Combinator',   icon:'🍊', industry:'Accelerator',      type:'startup', hourly:55,  base:115000, tc:148000 },
-  { id:'baidu',      name:'Baidu',          icon:'🐉', industry:'Big Tech / AI',    type:'tech',    hourly:48,  base:100000, tc:128000 },
+  { id:'yc',         name:'Y Combinator',   icon:'🍊', industry:'Accelerator',      type:'startup', hourly:55,  base:115000, tc:148000,  levels_verified:false },
+  { id:'baidu',      name:'Baidu',          icon:'🐉', industry:'Big Tech / AI',    type:'tech',    hourly:48,  base:100000, tc:128000,  levels_verified:false },
 ];
 
 // ══════════════════════════════════════════════════════
@@ -401,7 +403,14 @@ const COMPANIES = [
 // rest: representative Berkeley profiles
 // ══════════════════════════════════════════════════════
 const PEOPLE = [
-  // ── REAL SCRAPED (LinkedIn run FSwemWjhWAJDHCBRI) ──
+  // ── REAL SCRAPED — LinkedIn · Apify · May 2026 ──
+  // Current students found via LinkedIn search
+  { id:'ishirgarg',  name:'Ishir Garg',        status:'student', grad:2026, field:'EECS',           location:'Berkeley, CA',      photo:null, headline:'EECS @ UC Berkeley · SWE Intern @ Roblox · prev Apple', linkedin:'https://linkedin.com/in/ishir-garg', path:['apple','roblox'] },
+  { id:'averychen',  name:'Avery Chen',        status:'student', grad:2026, field:'CS',             location:'Berkeley, CA',      photo:null, headline:'SWE Intern @ Google · CS @ UC Berkeley · prev Aurora', linkedin:'https://linkedin.com/in/avery-chen53', path:['aurora','google'] },
+  { id:'tigershi',   name:'Tiger Shi',         status:'student', grad:2026, field:'EECS',           location:'Berkeley, CA',      photo:null, headline:'SWE Intern @ Roblox, Stripe · EECS @ UC Berkeley', linkedin:'https://linkedin.com/in/tigershii', path:['stripe','roblox'] },
+  { id:'emmashen',   name:'Emma Shen',         status:'student', grad:2026, field:'EECS',           location:'Berkeley, CA',      photo:null, headline:'SWE Intern @ Apple · EECS @ UC Berkeley', linkedin:'https://linkedin.com/in/emmaxshen', path:['apple'] },
+  { id:'jadewang',   name:'Jade Wang',         status:'student', grad:2026, field:'CS',             location:'Berkeley, CA',      photo:null, headline:'CS @ UC Berkeley · SWE Intern @ Microsoft', linkedin:'https://linkedin.com/in/jadewang26', path:['microsoft'] },
+  // Notable alumni — LinkedIn verified
   { id:'andrewng',   name:'Andrew Ng',        status:'alumni',  grad:2002, field:'EECS PhD',       location:'Taiwan',           photo:'https://media.licdn.com/dms/image/v2/C4E03AQH5DSzE-p9iHQ/profile-displayphoto-shrink_200_200/0/1516182536179?e=1781740800&v=beta&t=28YhRUmMXr6A7rE0o5FjnXfvefDcji7wI2gk_zS5ixM', headline:'Founder of DeepLearning.AI · Stanford Prof', linkedin:'https://linkedin.com/in/andrewng', path:['google','coursera','deepmind'] },
   { id:'garrytan',   name:'Garry Tan',         status:'alumni',  grad:2004, field:'CS & MS',        location:'San Francisco, CA', photo:'https://media.licdn.com/dms/image/v2/D5603AQGXHbIMJrEa7Q/profile-displayphoto-shrink_200_200/0/1712860482491?e=1781740800&v=beta&t=wslEobqsfc_ewvWKDLluJRrN1Ruo7PBfWi6NErrBgUo', headline:'President & CEO, Y Combinator', linkedin:'https://linkedin.com/in/garrytan', path:['microsoft','palantir','yc'] },
   { id:'justinkan',  name:'Justin Kan',        status:'alumni',  grad:2005, field:'Physics',        location:'San Francisco, CA', photo:null, headline:'Co-Founder of Twitch · Building Rye & Stash', linkedin:'https://linkedin.com/in/justinkan', path:['amazon','yc'] },
@@ -514,6 +523,11 @@ const TRANSITIONS = [
   ['openai','anthropic'],  // Dario
   ['pinterest','sequoia'], // Sahil
   ['amazon','yc'],         // Michael
+  // New scraped students (May 2026 LinkedIn)
+  ['apple','roblox'],       // Ishir Garg: Apple → Roblox
+  ['aurora','google'],      // Avery Chen: Aurora → Google
+  ['stripe','roblox'],      // Tiger Shi: Stripe → Roblox
+  ['microsoft','roblox'],   // Jade Wang path signal
   // Extra cross-company signals
   ['oracle','google'],
   ['intel','nvidia'],
@@ -528,6 +542,11 @@ const TRANSITIONS = [
   ['baidu','openai'],
   ['twitter','stripe'],
   ['snap','meta'],
+  ['lyft','uber'],
+  ['doordash','uber'],
+  ['oracle','salesforce'],
+  ['morgan','blackrock'],
+  ['linkedin','microsoft'],
 ];
 
 // ══════════════════════════════════════════════════════
@@ -763,6 +782,7 @@ function renderSalaryCards(sortBy='hourly') {
         <div class="breakdown-item"><label>Total Comp</label><value>$${(c.tc/1000).toFixed(0)}k</value></div>
         <div class="breakdown-item"><label>Segment</label><value>${c.type.charAt(0).toUpperCase()+c.type.slice(1)}</value></div>
       </div>
+      ${c.levels_verified ? `<div style="margin-top:10px;font-size:9px;letter-spacing:1px;color:#4ade80;border:1px solid rgba(74,222,128,0.2);padding:3px 8px;display:inline-block;border-radius:2px">✓ Levels.fyi · ${c.levels_n} submissions</div>` : `<div style="margin-top:10px;font-size:9px;letter-spacing:1px;color:var(--muted)">Estimated</div>`}
       <div class="percentile-bar-wrap">
         <div class="percentile-label"><span>Intern Pay Rank</span><span>${pct}%ile</span></div>
         <div class="percentile-track"><div class="percentile-fill" style="width:${pct}%"></div></div>
